@@ -1,4 +1,4 @@
-"""Acht Varianten von Entwurf A (Mast) aus Normteilen und 3D-gedruckten Verbindern."""
+"""Neun Varianten von Entwurf A (Mast) aus Normteilen und 3D-gedruckten Verbindern."""
 import os,sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from gemeinsam import *
@@ -269,5 +269,36 @@ for i,(x,k,s_,m) in enumerate([(-.095,'herb',.19,TERRA),(.095,'monstera',.22,WHT
 wire('LED-Kabel',[(-.175,-.05,az-.018),(-.19,-.035,az-.035),(-w+.02,-.02,az-.06),(-w+.012,-.01,z+.37),(-w+.012,-.012,z+.32)],.0016,BLK); netzkabel(-w,.013,z+.27)
 finish('A8',(0,0,z+.3),(.32,-1.75,z+.45),50,[('L','Zwei Schieber mit Drehknopf: Höhe der Lampe',(-w-.02,-.02,az)),('L','Steuerbox: ESP32, Dimmknopf, Kamera',(-w-.04,-.05,z+.29)),('L','Sonde für Erdfeuchte',(-.14,-.05,z+.175)),('L','Füsse und Querprofil hinten: steht stabil',(-w,-fy,z+.02)),('R','Querprofil, Nutprofil 20 × 20',(.05,-.01,az+.006)),('R','Zwei LED-Streifen 24 V im Alu-Profil, 35 cm',(.15,-.057,az-.021)),('R','Zwei Stützen, gleiches Nutprofil',(w,-.01,z+.27)),('R','Breite frei wählbar: nur Profile kürzen',(w,-fy,z+.02))],
        detail=((-w+.05,0,az-.01),(-w+.2,-.5,az+.13),52))
+
+# ---------- A9 DREIECKSTAENDER: zwei schraege Rohre 16, Lampe an beiden Beinen ----------
+begin('A9 Dreieckstaender',64); tisch(); mx=-.135; az=z+.53; zu,zo=z+.018,z+.72; yu,yo=.14,.0125; r=.008; tx=.2
+def bein(s,h): return V((mx,s*(yu+(yo-yu)*(h-zu)/(zo-zu)),h))
+box('Grundplatte',(0,0,z+.009),(.36,.36,.018),WOOD,.004)
+for s in(-1,1):
+    d=(bein(s,zo)-bein(s,zu)).normalized(); rod('Bein Rundrohr 16',bein(s,zu),bein(s,zo),r,ALU)
+    druck('Beinfuss',bein(s,z+.04),(.04,.04,.044),[(bein(s,zu),d,r+.0001)]); box('Flansch',(mx,s*yu,z+.0215),(.08,.04,.007),PR,.002)
+    for x in(-.03,.03): schraube((mx+x,s*yu,z+.025),(0,0,1))
+    schraube(bein(s,z+.045)+V((.02,0,0)),(1,0,0))
+    J=bein(s,az)+V((.037,0,0)); K=V((tx,s*.0145,az)); a=(K-J).normalized(); rz=math.atan2(a.y,a.x)
+    druck('Schieber Bein',bein(s,az),(.042,.04,.05),[(bein(s,az),d,r+.0001)]); knob(bein(s,az)+V((0,s*.02,0)),(0,s,0),.014)
+    box('Zungensteg',J-V((.01,0,0)),(.02,.026,.009),PR,.0008); rod('Gelenkzunge',J-V((0,0,.0045)),J+V((0,0,.0045)),.0135,PR,bev=.0008)
+    for q in(-1,1): rod('Gelenkgabel',J+V((0,0,q*.0052)),J+V((0,0,q*.0118)),.0135,PR,bev=.0012)
+    schraube(J+V((0,0,.0118)),(0,0,1)); rod('Steckhuelse',J+a*.0145,J+a*.05,.0115,PR,True,bev=.002); schraube(J+a*.036+V((0,0,.0115)),(0,0,1),3)
+    rod('Arm Vierkantrohr 15',J+a*.022,K+a*.008,.0075,ALU,True); schraube(K+V((0,0,.0125)),(0,0,1))
+    L=(K-J).length; ab=V((0,0,-.0125)); leiste(J+a*.06+ab,J+a*(L-.028)+ab)
+    for t_ in(.085,L-.055): box('Leistenclip',J+a*t_-V((0,0,.003)),(.018,.023,.027),PR,.002,rz)
+    l=bpy.data.lights.new('LED-Licht','AREA'); l.energy=1.9; l.color=(1,.86,.68); l.shape='RECTANGLE'; l.size=L-.09; l.size_y=.02
+    o=bpy.data.objects.new('LED-Licht',l); bpy.data.collections['A9 Dreieckstaender'].objects.link(o); o.location=V((64,0,0))+(J+K)/2-V((0,0,.025)); o.rotation_euler=(0,0,rz); o.visible_camera=False
+druck('Kopfstueck',(mx,0,zo-.012),(.036,.062,.05),bev=.006)
+for y in(-.018,.018): schraube((mx+.018,y,zo-.012),(1,0,0))
+for q in(-1,1): box('Spitze',(tx,0,az+q*.01),(.036,.056,.005),PR,.002)
+box('Spitze vorne',(tx+.0155,0,az),(.005,.056,.025),PR,.002)
+bz=z+.29; c=bein(-1,bz); d=(bein(-1,zo)-bein(-1,zu)).normalized()
+druck('Klemme Steuerbox',c-V((0,.004,0)),(.034,.036,.036),[(c,d,r+.0001)],bev=.003); steuerbox(c-V((-.01,.036,0)),.45)
+b=pot(.065,0,z+.018,.072,.12,WHT); plant('monstera',b,.27,3); stake(b,-.03,-.05,.075,[(-.03,-.09,z+.17),c+V((.03,-.01,-.06)),c+V((.012,0,-.02))])
+J=bein(-1,az); wire('LED-Kabel',[J+V((.1,.012,-.014)),J+V((.06,-.002,-.04)),J+V((.011,-.006,-.07)),bein(-1,z+.4)+V((.0095,0,0)),c+V((.0095,0,.02))],.0016,BLK)
+wire('Kabel 24 V',[c+V((-.009,0,-.02)),bein(-1,z+.15)+V((-.01,0,0)),bein(-1,z+.065)+V((-.022,0,0)),(mx-.05,-.13,z+.02),(mx-.1,-.09,z+.003),(-.4,.03,z+.003),(-.7,.12,z+.003)],.0022,BLK)
+finish('A9',(-.0,0,z+.355),(.82,-1.42,z+.62),50,[('L','Kopfstück verbindet beide Beine',(mx-.01,-.03,zo-.012)),('L','Zwei Schieber: Lampe von 30 bis 60 cm verstellbar',bein(-1,az)+V((-.015,-.02,0))),('L','Steuerbox: ESP32, Dimmknopf, Kamera',c+V((-.035,-.06,0))),('L','Zwei schräge Beine, Alu-Rundrohr 16 mm',bein(-1,z+.16)),('L','Beinfuss, mit M5 verschraubt',(mx-.01,-yu-.02,z+.04)),('R','Zwei Arme, Vierkantrohr 15 mm',(.08,-.03,az+.0075)),('R','LED-Streifen 24 V unter jedem Arm',(.15,-.03,az-.0125)),('R','Spitze verbindet beide Arme',(tx+.018,0,az)),('R','Sonde für Erdfeuchte',(.035,-.055,z+.205)),('R','Topf steht auf der Platte: kippt nicht',(.15,-.12,z+.018))],
+       detail=((mx+.09,0,az+.03),(mx+.5,-.52,az+.27),50))
 
 ausgabe('varianten_a','notes_a')
