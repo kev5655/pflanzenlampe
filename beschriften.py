@@ -9,12 +9,12 @@ def font(b,s):
             if p.endswith('/'+n+'.ttf'): return ImageFont.truetype(p,s)
     return ImageFont.load_default(s)
 T={'A':('A  Mast','Tisch · 34 × 22 cm, 69 cm hoch · eine Pflanze'),'B':('B  Portal','Tisch oder Fensterbank · 84 × 28 cm, 60 cm hoch · 4 bis 5 Töpfe'),'C':('C  Stativ','Boden · Ø 92 cm, 162 cm hoch, eine Pflanze'),'D':('D  Regalturm','Boden · 54 × 38 cm, 130 cm hoch · 6 bis 10 Töpfe'),'E':('E  Hängend','Decke · Ø 35 cm, ca. 105 cm lang · eine Pflanze'),'F':('F  Tablar','Wand · unter bestehende Tablare geklemmt · Leiste 72 cm')}
-T_A={'A1':('A1  Rohr','Rundrohr · COB-Lampe 24 V'),'A2':('A2  Nutprofil','Nutprofil · LED-Streifen 24 V'),'A3':('A3  Doppelstange','Zwei Wellen 12 mm · LED-Panel 24 V'),'A4':('A4  Tischklemme','Rundrohr · E27-Lampe 230 V'),'A5':('A5  Gelenkarm','Vierkantrohr 15 × 15 · drei LED-Streifen 24 V'),'A6':('A6  Lichtrahmen','Alu-Nutprofil 20 × 20 · vier LED-Eckprofile 24 V'),'A7':('A7  Dreieck','Nutprofil mit Strebe · LED-Streifen 24 V'),'A8':('A8  Zwei Stützen','Nutprofil · LED-Streifen 24 V · zwei Töpfe')}
-DATEI={'A':'A_Mast','B':'B_Portal','C':'C_Stativ','D':'D_Regalturm','E':'E_Haengend','F':'F_Tablar','A1':'A1_Rohr','A2':'A2_Nutprofil','A3':'A3_Doppelstange','A4':'A4_Tischklemme','A5':'A5_Gelenkarm','A6':'A6_Lichtrahmen','A7':'A7_Dreieck','A8':'A8_Zwei_Stuetzen'}
+T_A={'A1':('A1  Rohr','Rundrohr · COB-Lampe 24 V'),'A2':('A2  Nutprofil','Nutprofil · LED-Streifen 24 V'),'A3':('A3  Doppelstange','Zwei Wellen 12 mm · LED-Panel 24 V'),'A4':('A4  Tischklemme','Rundrohr · E27-Lampe 230 V'),'A5':('A5  Gelenkarm','Vierkantrohr 15 × 15 · drei LED-Streifen 24 V'),'A6':('A6  Lichtrahmen','Alu-Nutprofil 20 × 20 · vier LED-Eckprofile 24 V'),'A7':('A7  Dreieck','Nutprofil mit Strebe · LED-Streifen 24 V'),'A8':('A8  Zwei Stützen','Nutprofil · LED-Streifen 24 V · zwei Töpfe'),'A9':('A9  Dreieckständer','Rundrohr · LED-Streifen 24 V')}
+DATEI={'A':'A_Mast','B':'B_Portal','C':'C_Stativ','D':'D_Regalturm','E':'E_Haengend','F':'F_Tablar','A1':'A1_Rohr','A2':'A2_Nutprofil','A3':'A3_Doppelstange','A4':'A4_Tischklemme','A5':'A5_Gelenkarm','A6':'A6_Lichtrahmen','A7':'A7_Dreieck','A8':'A8_Zwei_Stuetzen','A9':'A9_Dreieckstaender'}
 W,H=1600,1200; f=font(0,21)
 def head(d,k): d.text((44,30),T[k][0],font=font(1,46),fill='white',stroke_width=2,stroke_fill=(50,45,40)); d.text((46,90),T[k][1],font=font(0,24),fill='white',stroke_width=2,stroke_fill=(50,45,40))
 def raster(bilder,name):
-    n=4 if len(bilder)>6 else 3; ov=Image.new('RGB',(n*802-6,1194))
+    n=3; ov=Image.new('RGB',(n*802-6,-(-len(bilder)//n)*597))
     for i,(k,im) in enumerate(bilder): head(ImageDraw.Draw(im),k); ov.paste(im.resize((796,597)),(i%n*802,i//n*597))
     ov.save(R+name)
 def blatt(notizen,keys,uebersicht):

@@ -43,9 +43,9 @@ Wird ohne Bohren unter ein vorhandenes Tablar geklemmt. Hängen mehrere Tablare 
 
 ## Varianten von A (Mast)
 
-Acht Varianten aus Normteilen: Rundrohr, Vierkantrohr, Alu-Nutprofil und Präzisionswellen. Nur die Verbinder sind gedruckt, verschraubt wird mit M3 bis M8.
+Neun Varianten aus Normteilen: Rundrohr, Vierkantrohr, Alu-Nutprofil und Präzisionswellen. Nur die Verbinder sind gedruckt, verschraubt wird mit M3 bis M8.
 
-![Übersicht der Varianten A1 bis A8](renders/A_Uebersicht.png)
+![Übersicht der Varianten A1 bis A9](renders/A_Uebersicht.png)
 
 | | Gerüst | Licht | Verstellen | Dimmen | Blender-Datei |
 |---|---|---|---|---|---|
@@ -57,6 +57,7 @@ Acht Varianten aus Normteilen: Rundrohr, Vierkantrohr, Alu-Nutprofil und Präzis
 | **A6 Lichtrahmen** | Nutprofil 20 × 20, Nut 6 | vier LED-Eckprofile, 24 V | Schieber am Mast | ja | [A6_Lichtrahmen.blend](blender/A6_Lichtrahmen.blend) |
 | **A7 Dreieck** | Nutprofil 20 × 20, Strebe Vierkantrohr 15 mm | zwei LED-Streifen im Alu-Profil, 24 V | drei Schieber: Höhe und Neigung | ja | [A7_Dreieck.blend](blender/A7_Dreieck.blend) |
 | **A8 Zwei Stützen** | zwei Masten, Nutprofil 20 × 20 | zwei LED-Streifen im Alu-Profil, 24 V | zwei Schieber | ja | [A8_Zwei_Stuetzen.blend](blender/A8_Zwei_Stuetzen.blend) |
+| **A9 Dreieckständer** | zwei schräge Beine, Rundrohr 16 mm | zwei LED-Streifen unter zwei Armen, 24 V | zwei Schieber an den Beinen | ja | [A9_Dreieckstaender.blend](blender/A9_Dreieckstaender.blend) |
 
 Alle Varianten zusammen: [varianten_a.blend](blender/varianten_a.blend)
 
@@ -72,6 +73,7 @@ Alle Varianten zusammen: [varianten_a.blend](blender/varianten_a.blend)
 ![A6 Lichtrahmen](renders/A6_Lichtrahmen.png)
 ![A7 Dreieck](renders/A7_Dreieck.png)
 ![A8 Zwei Stützen](renders/A8_Zwei_Stuetzen.png)
+![A9 Dreieckständer](renders/A9_Dreieckstaender.png)
 
 ### Steuerung der Varianten
 
@@ -106,7 +108,7 @@ Das sind **Designmodelle, noch keine druckfertigen Teile**. Offen sind:
 
 ## Selber rendern
 
-Die Blender-Dateien öffnen sich mit Blender 5.3. Die Entwürfe A bis F entstehen aus `build.py`, die Varianten A1 bis A8 aus `varianten_a.py`. Gemeinsame Bauteile stehen in `gemeinsam.py`. Die Skripte überschreiben die Dateien in `blender/`, eigene Änderungen also vorher unter anderem Namen speichern.
+Die Blender-Dateien öffnen sich mit Blender 5.3. Die Entwürfe A bis F entstehen aus `build.py`, die Varianten A1 bis A9 aus `varianten_a.py`. Gemeinsame Bauteile stehen in `gemeinsam.py`. Die Skripte überschreiben die Dateien in `blender/`, eigene Änderungen also vorher unter anderem Namen speichern.
 
 ```bash
 mkdir -p renders/roh blender
